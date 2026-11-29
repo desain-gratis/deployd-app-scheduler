@@ -71,35 +71,22 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 		log.Fatal().Msgf("FAILED init scheduler: %v", scheduler)
 	}
 
-	// raft wrapper
+	// run the raft app provided by scheduler
+	// TODO: find pattter so we can also move this to the scheduler API library
 	raftwrapper, _, err := runneretcd.InitWithConfig(ctx, os.Getenv("DEPLOYD_RAFT"), "scheduler", scheduler.StateMachine)
 	if err != nil {
 		log.Fatal().Msgf("err running raft: %v", err)
 	}
 
-	// Start the raft engine
-	// use context.Background() for graceful shutdown (todo: might need to move it inside)
-	err = raftwrapper.Start(scheduler.OnBecomingRaftLeader)
-	if err != nil {
-		log.Fatal().Msgf("err running replicated scheduler: %v", err)
-	}
-
-	_ = scheduler.Queue(raftwrapper, "/var/log/deployd_scheduler/queue").
+	queue := schedulerapi.QueueBuilder("/var/log/deployd_scheduler/queue").
 		AddFunction(ctx, "sendInvoice()", 30, sendInvoice).
 		AddFunction(ctx, "echoReverse()", 30, echoReverse).
 		AddFunction(ctx, "longRunning()", 30, longRunning).
 		WithLogProducer(logInject)
 
-	err = scheduler.StartWorker(ctx, raftwrapper)
+	err = scheduler.Start(ctx, raftwrapper, queue)
 	if err != nil {
 		log.Fatal().Msgf("failed to start scheduler worker: %v", err)
-	}
-
-	// Update availability
-	// todo: find more connvenient pattern
-	err = scheduler.UpdateAvailability(ctx, raftwrapper)
-	if err != nil {
-		log.Fatal().Msgf("err failed to join cluster: %v", err)
 	}
 
 	wg.Add(1)
@@ -111,13 +98,13 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 
-		log.Info().Msgf("MAIN: shutting down the raft scheduler..")
-		if err := raftwrapper.Shutdown(ctx); err != nil {
+		log.Info().Msgf("MAIN: shutting down the scheduler and raft")
+		if err := scheduler.Shutdown(ctx); err != nil {
 			log.Err(err).Msgf("MAIN: raft scheduler")
 			return
 		}
 
-		log.Info().Msgf("MAIN: raft wrapper has been shut down")
+		log.Info().Msgf("MAIN: scheduler has been shut down")
 	}()
 
 	recurringTaskHandler := mycontentapi.New(scheduler.RecurringTaskUsecase, publicBaseURL+"/task", nil)

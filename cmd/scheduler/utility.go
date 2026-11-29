@@ -31,9 +31,6 @@ func startHttpListener(ctx context.Context, wg *sync.WaitGroup, router *httprout
 	server := &http.Server{
 		Addr:    address,
 		Handler: withCors(router),
-		BaseContext: func(l net.Listener) context.Context {
-			return ctx
-		},
 	}
 
 	wg.Add(1)

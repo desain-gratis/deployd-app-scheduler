@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
@@ -32,7 +33,12 @@ func longRunning(ctx context.Context, input any) (any, error) {
 			// if cancelled because of user cancel, this will not be returned to statemachine
 
 			// in this case, we just forward the error (so will be retried)
-			return nil, err
+
+			// get the actual cause
+			// so that the harness knew how to handle (eg. whether it's cancelled or interrupted)
+			cause := context.Cause(ctx)
+
+			return nil, errors.Join(err, cause)
 		}
 
 		log.Info(fmt.Sprintf("This is a long running task id=%v schedule=%v count=%v", taskExec.Id, taskExec.ScheduledRunAt.Truncate(1*time.Second), i+1))

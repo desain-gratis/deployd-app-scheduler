@@ -1,0 +1,11 @@
+- load in-progress task again. 
+- real-time task execution status update
+- task execution log tail close / status 
+- task execution complete log from file
+- worker api
+- queue api
+- immediate task execution api
+- scheduled task execution api
+- recurring task cancellation
+- retry/re-run task execution mechanism
+

@@ -27,7 +27,12 @@ func longRunning(ctx context.Context, input any) (any, error) {
 		err := ctx.Err()
 		if err != nil {
 			log.Error(fmt.Sprintf("I've been cancelled ma boyx: %v", err.Error()))
-			return "SHORT SHORT MAN", nil
+
+			// if cancelled because of shutdown, user can still see this (graceful handling)
+			// if cancelled because of user cancel, this will not be returned to statemachine
+
+			// in this case, we just forward the error (so will be retried)
+			return nil, err
 		}
 
 		log.Info(fmt.Sprintf("This is a long running task id=%v schedule=%v count=%v", taskExec.Id, taskExec.ScheduledRunAt.Truncate(1*time.Second), i+1))

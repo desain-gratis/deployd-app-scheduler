@@ -84,7 +84,7 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 		AddFunction(ctx, "longRunning()", 30, longRunning).
 		WithLogProducer(logInject)
 
-	err = scheduler.Start(ctx, raftwrapper, queue)
+	err = scheduler.Start(raftwrapper, queue)
 	if err != nil {
 		log.Fatal().Msgf("failed to start scheduler worker: %v", err)
 	}
@@ -127,6 +127,6 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 	router.GET("/task", taskExecutionHandler.Get) // todo: integrate with httpAPI to make it consistent
 	router.GET("/worker", workerHandler.Get)
 
-	router.GET("/task/log/tail", httpHandler.TailLog(ctx))
-	router.GET("/task/log", httpHandler.TailLog(ctx)) // todo: implement
+	router.GET("/task/log/tail", httpHandler.TailLog)
+	router.GET("/task/log", httpHandler.TailLog) // todo: implement
 }

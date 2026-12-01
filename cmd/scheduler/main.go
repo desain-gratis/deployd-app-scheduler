@@ -112,9 +112,10 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 	workerHandler := mycontentapi.New(scheduler.WorkerUsecase, publicBaseURL+"/worker", nil)
 
 	httpHandler := scheduler.HttpHandler(raftwrapper)
+
 	router.GET("/hello", httpHandler.Hello)
 
-	router.POST("/task/recurring", scheduler.HttpHandler(raftwrapper).CreateRecurringTask)
+	router.POST("/task/recurring", httpHandler.CreateRecurringTask)
 	router.GET("/task/recurring", recurringTaskHandler.Get)
 	router.POST("/task/recurring/cancel", httpHandler.CancelRecurringTask)
 
@@ -129,4 +130,6 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 
 	router.GET("/task/log/tail", httpHandler.TailLog)
 	router.GET("/task/log", httpHandler.TailLog) // todo: implement
+
+	router.GET("/ws", httpHandler.Websocket([]string{"http://scheduler", "http://localhost", "http://localhost:*"}))
 }

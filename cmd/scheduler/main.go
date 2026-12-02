@@ -63,8 +63,9 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 	// since it's for individiual worker, it should be unique per host or worker instance (not the common one accessible from load-balancer)
 	workerFQDN := os.Getenv("WORKER_FQDN")
 	schConfig := &schedulerapi.Config{
-		LogUrl:     workerFQDN + "/task/log",
-		LogTailUrl: workerFQDN + "/task/log/tail",
+		LogUrl:       workerFQDN + "/task/log",
+		LogTailUrl:   workerFQDN + "/task/log/tail",
+		LogDirectory: "/var/log/deployd_scheduler",
 	}
 	scheduler, err := schedulerapi.NewReplicatedScheduler(ctx, defaultNamespace, chDB, schConfig)
 	if err != nil {

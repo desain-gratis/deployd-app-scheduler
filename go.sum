@@ -65,14 +65,8 @@ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSs
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/desain-gratis/common v0.0.0-20261201212130-8b0a7c2b293a h1:mmENzE8KiDrjY52+NXVtCQ+FB1iWwyCINZQlH2ppefA=
-github.com/desain-gratis/common v0.0.0-20261201212130-8b0a7c2b293a/go.mod h1:gvzetNF3KghPZuYsvLmhWl9lQEto5zh8VpsGSixvYok=
-github.com/desain-gratis/common v0.0.0-20261202160010-a5da8644d7a4 h1:vq/j1+ZZQSe4W30JFkfYGFe7BcUElAoOfqyt9L6dYQE=
-github.com/desain-gratis/common v0.0.0-20261202160010-a5da8644d7a4/go.mod h1:gvzetNF3KghPZuYsvLmhWl9lQEto5zh8VpsGSixvYok=
-github.com/desain-gratis/common v0.0.0-20261202194910-37fbddb75396 h1:cvitJs9cglGaNK5P6/eIjUDeA30gZycWHgAxw5+SuMg=
-github.com/desain-gratis/common v0.0.0-20261202194910-37fbddb75396/go.mod h1:gvzetNF3KghPZuYsvLmhWl9lQEto5zh8VpsGSixvYok=
-github.com/desain-gratis/common v0.0.0-20261203005758-ae6cbca66c06 h1:ujx2kI7oQUd59iNkcpbGIcX4OvPNjLO0F34wseyg8OI=
-github.com/desain-gratis/common v0.0.0-20261203005758-ae6cbca66c06/go.mod h1:gvzetNF3KghPZuYsvLmhWl9lQEto5zh8VpsGSixvYok=
+github.com/desain-gratis/common v0.0.0-20261203011752-90bda04c3312 h1:2LLs0D3IZJSQwRnwAHwb2pCxYLNmZNx8q7Cvb3aDufI=
+github.com/desain-gratis/common v0.0.0-20261203011752-90bda04c3312/go.mod h1:gvzetNF3KghPZuYsvLmhWl9lQEto5zh8VpsGSixvYok=
 github.com/dgraph-io/badger v1.6.0/go.mod h1:zwt7syl517jmP8s94KqSxTlM6IMsdhYy6psNgSztDR4=
 github.com/dgrijalva/jwt-go v3.2.0+incompatible/go.mod h1:E3ru+11k8xSBh+hMPgOLZmtrrCbhqsmaPHjLKYnJCaQ=
 github.com/dgryski/go-farm v0.0.0-20190423205320-6a90982ecee2/go.mod h1:SqUrOPUnsFjfmXRMNPybcSiG0BgUW2AuFH8PAnS2iTw=

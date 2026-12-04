@@ -6,7 +6,7 @@ go 1.26.0
 
 require (
 	github.com/chdb-io/chdb-go/v2 v2.2.0
-	github.com/desain-gratis/common v0.0.0-20261204220642-ceeb35021ecd
+	github.com/desain-gratis/common v0.0.0-20261204221349-1ee3675fa973
 	github.com/julienschmidt/httprouter v1.3.0
 	github.com/rs/zerolog v1.34.0
 )

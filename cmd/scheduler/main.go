@@ -114,8 +114,6 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 
 	httpHandler := scheduler.HttpHandler(raftwrapper)
 
-	router.GET("/hello", httpHandler.Hello)
-
 	router.POST("/task/recurring", httpHandler.CreateRecurringTask)
 	router.GET("/task/recurring", recurringTaskHandler.Get)
 	router.POST("/task/recurring/cancel", httpHandler.CancelRecurringTask)
@@ -127,6 +125,7 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 	router.GET("/task/hourly", httpHandler.GetHourlyCount)
 
 	router.GET("/task", taskExecutionHandler.Get) // todo: integrate with httpAPI to make it consistent
+	router.GET("/task/v1", httpHandler.GetAllByFilter)
 	router.GET("/worker", workerHandler.Get)
 
 	router.GET("/task/log/tail", httpHandler.TailLog)

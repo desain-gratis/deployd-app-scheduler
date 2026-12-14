@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math/rand"
 	"time"
 
 	schedulerapi "github.com/desain-gratis/common/delivery/scheduler-api"
@@ -66,4 +67,21 @@ func echoReverse(ctx context.Context, input any) (any, error) {
 	log.Info(fmt.Sprintf("The task echoReverse(): triggered! result: %v", output))
 
 	return output, nil
+}
+
+func testError(ctx context.Context, input any) (any, error) {
+	time.Sleep(5 * time.Second)
+	return nil, fmt.Errorf("testError: %w", schedulerapi.ErrRetryable)
+}
+
+func maybeError(ctx context.Context, input any) (any, error) {
+	time.Sleep(5 * time.Second)
+	value := rand.Intn(100)
+	if value <= 70 {
+		return "ZUCCESS", nil
+	} else if value <= 95 {
+		return nil, fmt.Errorf("retryable error: %w", schedulerapi.ErrRetryable)
+	}
+
+	return nil, fmt.Errorf("non retryable error")
 }

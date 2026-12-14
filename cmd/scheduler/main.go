@@ -84,7 +84,7 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 		AddFunction(ctx, "echoReverse()", 30, echoReverse).
 		AddFunction(ctx, "longRunning()", 30, longRunning).
 		AddFunction(ctx, "testError()", 30, testError).
-		AddFunction(ctx, "maybeError()", 30, testError).
+		AddFunction(ctx, "maybeError()", 30, maybeError).
 		WithLogProducer(logInject)
 
 	err = scheduler.Start(raftwrapper, queue)

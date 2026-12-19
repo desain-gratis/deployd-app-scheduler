@@ -67,6 +67,8 @@ github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/desain-gratis/common v0.0.0-20261214032458-6e1c80c9ed12 h1:1UAup47J2Rj7xj+mUZRqScMBLUhNYl4UYh358JqIqpA=
 github.com/desain-gratis/common v0.0.0-20261214032458-6e1c80c9ed12/go.mod h1:gvzetNF3KghPZuYsvLmhWl9lQEto5zh8VpsGSixvYok=
+github.com/desain-gratis/common v0.0.0-20261218181202-43807e050682 h1:l8B7F6kn9OPD/DooCe+Yd1IscOTyQ9WQJMZ4qHL6wi8=
+github.com/desain-gratis/common v0.0.0-20261218181202-43807e050682/go.mod h1:gvzetNF3KghPZuYsvLmhWl9lQEto5zh8VpsGSixvYok=
 github.com/dgraph-io/badger v1.6.0/go.mod h1:zwt7syl517jmP8s94KqSxTlM6IMsdhYy6psNgSztDR4=
 github.com/dgrijalva/jwt-go v3.2.0+incompatible/go.mod h1:E3ru+11k8xSBh+hMPgOLZmtrrCbhqsmaPHjLKYnJCaQ=
 github.com/dgryski/go-farm v0.0.0-20190423205320-6a90982ecee2/go.mod h1:SqUrOPUnsFjfmXRMNPybcSiG0BgUW2AuFH8PAnS2iTw=

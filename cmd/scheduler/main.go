@@ -123,6 +123,7 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 	// task meaning task execution
 	router.POST("/task", httpHandler.ExecuteTask)
 	router.POST("/task/cancel", httpHandler.CancelTaskExecution)
+	router.POST("/task/retry", httpHandler.RetryTaskExecution)
 	router.GET("/task/daily", httpHandler.GetDailyCount)
 	router.GET("/task/hourly", httpHandler.GetHourlyCount)
 

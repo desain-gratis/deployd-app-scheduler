@@ -2,11 +2,11 @@ module github.com/desain-gratis/deployd-app-scheduler
 
 go 1.26.0
 
-// replace github.com/desain-gratis/common => ../common
+replace github.com/desain-gratis/common => ../common
 
 require (
 	github.com/chdb-io/chdb-go/v2 v2.2.0
-	github.com/desain-gratis/common v0.0.0-20261218181202-43807e050682
+	github.com/desain-gratis/common v0.0.0-20261220092507-4291ade21d76
 	github.com/julienschmidt/httprouter v1.3.0
 	github.com/rs/zerolog v1.34.0
 )

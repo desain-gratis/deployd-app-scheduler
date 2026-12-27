@@ -5,8 +5,8 @@ go 1.26.0
 // replace github.com/desain-gratis/common => ../common
 
 require (
-	github.com/chdb-io/chdb-go/v2 v2.2.0
-	github.com/desain-gratis/common v0.0.0-20261220212715-3d1b3c8c38dd
+	github.com/chdb-io/chdb-go/v2 v2.4.0
+	github.com/desain-gratis/common v0.0.0-20261226193241-f1e58e20a2fc
 	github.com/julienschmidt/httprouter v1.3.0
 	github.com/rs/zerolog v1.34.0
 )
@@ -23,7 +23,7 @@ require (
 	github.com/coder/websocket v1.8.14 // indirect
 	github.com/coreos/go-semver v0.3.1 // indirect
 	github.com/dustin/go-humanize v1.0.1 // indirect
-	github.com/ebitengine/purego v0.8.2 // indirect
+	github.com/ebitengine/purego v0.8.4 // indirect
 	github.com/fsnotify/fsnotify v1.9.0 // indirect
 	github.com/getsentry/sentry-go v0.12.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.4.0 // indirect

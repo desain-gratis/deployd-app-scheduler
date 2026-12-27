@@ -2,14 +2,12 @@ package main
 
 import (
 	"context"
-	"database/sql"
 	"os"
 	"os/signal"
 	"sync"
 	"syscall"
 	"time"
 
-	_ "github.com/chdb-io/chdb-go/v2/chdb/driver"
 	mycontentapi "github.com/desain-gratis/common/delivery/mycontent-api"
 	schedulerapi "github.com/desain-gratis/common/delivery/scheduler-api"
 	runneretcd "github.com/desain-gratis/common/lib/raft/runner-etcd"
@@ -42,32 +40,30 @@ func main() {
 
 	go startHttpListener(ctx, wg, router, httpPublicAddress)
 
-	log.Info().Msgf("waiting for sigint")
+	log.Info().Msgf("MAIN: waiting for sigint")
 
 	<-ctx.Done()
 
 	wg.Wait()
 
-	log.Info().Msgf("bye bye")
+	log.Info().Msgf("MAIN: bye bye")
 }
 
 func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *httprouter.Router) {
+	log.Info().Msgf("MAIN: initializing scheduler module")
 	defaultNamespace := "deployd"
-
-	chDB, err := sql.Open("chdb", "session=/data/deployd_scheduler/scheduler.chdb")
-	if err != nil {
-		log.Fatal().Msgf("UHUY %v", err)
-	}
 
 	// "public"-ly accessible worker log address (either from private network or public)
 	// since it's for individiual worker, it should be unique per host or worker instance (not the common one accessible from load-balancer)
 	workerFQDN := os.Getenv("WORKER_FQDN")
 	schConfig := &schedulerapi.Config{
-		LogUrl:       workerFQDN + "/task/log",
-		LogTailUrl:   workerFQDN + "/task/log/tail",
-		LogDirectory: "/var/log/deployd_scheduler",
+		LogUrl:            workerFQDN + "/task/log",
+		LogTailUrl:        workerFQDN + "/task/log/tail",
+		LogDirectory:      "/var/log/deployd_scheduler",
+		DataDirectory:     "/data/deployd_scheduler",
+		SnapshotDirectory: "/data/deployd_scheduler",
 	}
-	scheduler, err := schedulerapi.NewReplicatedScheduler(ctx, defaultNamespace, chDB, schConfig)
+	scheduler, err := schedulerapi.NewReplicatedScheduler(ctx, defaultNamespace, schConfig)
 	if err != nil {
 		log.Fatal().Msgf("FAILED init scheduler: %v", scheduler)
 	}
@@ -87,10 +83,14 @@ func enableSchedulerModule(ctx context.Context, wg *sync.WaitGroup, router *http
 		AddFunction(ctx, "maybeError()", 30, maybeError).
 		WithLogProducer(logInject)
 
-	err = scheduler.Start(raftwrapper, queue)
+	ready, err := scheduler.Start(ctx, raftwrapper, queue)
 	if err != nil {
 		log.Fatal().Msgf("failed to start scheduler worker: %v", err)
 	}
+
+	log.Info().Msgf("MAIN: waiting for scheduler to be ready..")
+	<-ready
+	log.Info().Msgf("MAIN: scheduler ready.")
 
 	wg.Add(1)
 	go func() {
